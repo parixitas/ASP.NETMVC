@@ -1,0 +1,97 @@
+﻿@{
+    ViewBag.Title = "Food AI Agent";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food AI Agent</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+        }
+
+        .chat-container {
+            width: 500px;
+            margin: 60px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+        }
+
+        .chat-box {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fafafa;
+            margin-bottom: 10px;
+        }
+
+        .user {
+            text-align: right;
+            color: blue;
+            margin: 5px;
+        }
+
+        .bot {
+            text-align: left;
+            color: green;
+            margin: 5px;
+        }
+
+        .input-area {
+            display: flex;
+        }
+
+            .input-area input {
+                flex: 1;
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+            }
+
+            .input-area button {
+                padding: 10px 20px;
+                border: none;
+                background: #007bff;
+                color: white;
+                margin-left: 5px;
+                border-radius: 5px;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <h2>🍽 Food AI Agent</h2>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="input-area">
+            <input type="text" id="message" placeholder="Ask about food..." />
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            var msg = $("#message").val();
+            if (msg.trim() === "") return;
+
+            $("#chatBox").append("<div class='user'><b>You:</b> " + msg + "</div>");
+            $("#message").val("");
+
+            $.post("/FoodAI/Ask", { message: msg }, function (data) {
+                $("#chatBox").append("<div class='bot'><b>FoodHelper:</b> " + data.reply + "</div>");
+                $("#chatBox").scrollTop($("#chatBox")[0].scrollHeight);
+            });
+        }
+    </script>
+
+</body>
+</html>
